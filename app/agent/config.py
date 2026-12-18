@@ -8,6 +8,18 @@ from dotenv import load_dotenv
 load_dotenv()
 
 
+def _parse_int_env(name: str, default: int) -> int:
+    """Safely parse an integer environment variable, stripping stray quotes."""
+    raw = os.getenv(name)
+    if raw is None:
+        return default
+    cleaned = raw.strip().strip("'\"")
+    try:
+        return int(cleaned)
+    except ValueError:
+        return default
+
+
 @dataclass
 class LLMConfig:
     """Configuration parameters for LLM interactions."""
@@ -18,6 +30,7 @@ class LLMConfig:
     max_output_tokens: int = int(os.getenv("LLM_MAX_OUTPUT_TOKENS", "2048"))
     max_input_tokens: int = int(os.getenv("LLM_MAX_INPUT_TOKENS", "8000"))
     frequency_penalty: float = float(os.getenv("LLM_FREQUENCY_PENALTY", "0.0"))
+    max_tool_calls: int = _parse_int_env("MAX_TOOL_CALLS", 5)
 
     # Approximate Gemini Flash pricing per million tokens (USD)
     # Gemini 2.5 Flash / 1.5 Flash reference rate

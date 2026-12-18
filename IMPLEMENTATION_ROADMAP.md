@@ -8,9 +8,9 @@
 
 ### Current Status
 
-- Phases 1–6: Implemented.
-- Phase 7: Next phase — CrewAI Agent & Tools.
-- Phases 8–11: Pending.
+- Phases 1–7: Implemented.
+- Phase 8: Next phase — Short-Term Memory.
+- Phases 9–11: Pending.
 
 Only mark a phase or task as completed after implementation and verification.
 
@@ -26,8 +26,8 @@ Only mark a phase or task as completed after implementation and verification.
 | 4 | Hybrid Retrieval & Metadata Filtering | Completed |
 | 5 | Reranking | Completed |
 | 6 | Basic Grounded LLM Response | Completed |
-| 7 | CrewAI Agent & Tools | Pending — Next |
-| 8 | Short-Term Memory | Pending |
+| 7 | CrewAI Agent & Tools | Completed |
+| 8 | Short-Term Memory | Pending — Next |
 | 9 | Response Validation | Pending |
 | 10 | UI Development | Pending |
 | 11 | Evaluation & Testing | Pending |
@@ -189,7 +189,7 @@ Key tasks:
 - Centralize error handling and debugging logs.
 - Ensure that the agent cannot bypass evidence-grounding rules.
 
-**Status:** Pending.
+**Status:** Completed.
 
 ---
 
@@ -323,9 +323,9 @@ Update this section whenever meaningful work is completed.
 
 ### Current Development Position
 
-- **Last completed phase:** Phase 6 — Basic Grounded LLM Response
-- **Next phase:** Phase 7 — CrewAI Agent & Tools
-- **Current task:** Configure the CrewAI agent and connect retrieval tools (`search_knowledge_base`, `search_bugs`, `get_document`).
+- **Last completed phase:** Phase 7 — CrewAI Agent & Tools
+- **Next phase:** Phase 8 — Short-Term Memory
+- **Current task:** Implement short-term investigation memory, step-context preservation, and trace-associated memory scoping.
 - **Blockers:** None.
 
 ### Progress Log
@@ -335,6 +335,7 @@ Update this section whenever meaningful work is completed.
 | 2026-11-06 | Phase 4 | Completed missing Phase 4 requirements: retrieval latency tracking (dense, sparse, total), in-memory query/result cache (`RetrievalCache` with TTL and LRU-style eviction), and automatic cache invalidation on index mtime changes. Cleaned up `.env.example` FAISS index path. | 22/22 pytest tests passing (`test_retrieval.py`, `test_bm25_filter.py`, `test_ingestion.py`). |
 | 2026-11-07 | Phase 5 | Implemented Cross-Encoder reranker (`DocumentReranker` using `ms-marco-MiniLM-L-6-v2`), diversity filtering (`max_chunks_per_doc`) to avoid context monopolization, score cutoff filtering, and reranking latency/metrics tracking. | 6/6 new tests in `test_reranker.py` passing; comparison demo verified. |
 | 2026-12-01 | Phase 6 | Implemented Gemini grounded LLM client (`GeminiLLMClient` via `google-genai`), prompt builder/grounding with insufficient-evidence fallback, token/latency/cost tracking, and `BugInvestigationService` (`app/main.py`). | 38/38 pytest tests passing across the full suite (including `test_grounded_response.py`, `test_prompt_builder.py`, `test_source_utils.py`). |
+| 2026-12-01 | Phase 7 | Implemented `InvestigationState` with unique `trace_id`, tool-call cap (5), duplicate-call guard, centralized secret-safe logging (`app/agent/state.py`), 3 CrewAI tools (`search_knowledge_base`, `search_bugs`, `get_document` in `app/tools/`), `QABugInvestigationAgent` (`app/agent/agent.py`), and `BugInvestigationService` integration (`app/main.py`). | 57/57 pytest tests passing across the full suite (including `test_state.py`, `test_tools.py`, `test_crew_agent.py`, `test_main_service.py`). |
 
 ### Important Notes
 

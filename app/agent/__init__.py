@@ -10,6 +10,19 @@ from app.agent.llm_client import (
 from app.agent.prompts import (
     INVESTIGATION_SYSTEM_PROMPT,
     INSUFFICIENT_EVIDENCE_FALLBACK,
+    AGENT_ROLE,
+    AGENT_GOAL,
+    AGENT_BACKSTORY,
+    AGENT_TASK_TEMPLATE,
+)
+from app.agent.agent import QABugInvestigationAgent, build_crewai_llm
+from app.agent.state import (
+    InvestigationState,
+    InvestigationStep,
+    generate_trace_id,
+    get_trace_logger,
+    format_tool_error,
+    sanitize_for_log,
 )
 
 
@@ -34,6 +47,18 @@ __all__ = [
     "InvestigationResult",
     "INVESTIGATION_SYSTEM_PROMPT",
     "INSUFFICIENT_EVIDENCE_FALLBACK",
+    "AGENT_ROLE",
+    "AGENT_GOAL",
+    "AGENT_BACKSTORY",
+    "AGENT_TASK_TEMPLATE",
     "get_llm_client",
+    "QABugInvestigationAgent",
+    "build_crewai_llm",
+    "InvestigationState",
+    "InvestigationStep",
+    "generate_trace_id",
+    "get_trace_logger",
+    "format_tool_error",
+    "sanitize_for_log",
 ]
 
